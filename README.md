@@ -103,6 +103,24 @@ cp -R asb-skills-epigenomics/collections/epigenomics/v2/leaves/chip-seq-peak-cal
 
 The search script below prints the slug of each match.
 
+## Query without installing
+
+Release `epigenomics-v2.1.1` is also served by the read-only ASB MCP service, together with the nine other collections. The service needs no key and installs nothing:
+
+```bash
+claude mcp add --transport http asb https://holobiomicslab.cnrs.fr/asb/mcp.php
+```
+
+As surveyed on 2027-01-01, the service serves 2,272 of the 2,295 records of this release: 949 can be read in full, and 1,323 are described with a link to their released file in this repository, pinned to commit `a9238e0b99f0`. The other 23 records are not indexed by the service. A readable text is no proof of scientific validity: check each step against the cited paper.
+
+For example, the tool `search_skills` called with
+
+```json
+{"goal": "correlation", "domain": "epigenomics", "limit": 3}
+```
+
+returned 51 records on that date. The [guide of the service](https://github.com/HolobiomicsLab/asb-skill-collections/blob/main/docs/remote-service.md) describes its five tools, its limits and what the three states of a record mean. To browse by hand, open the [page of this collection](https://holobiomicslab.cnrs.fr/asb/collections/epigenomics/).
+
 ## Search offline
 
 The search script needs only the Python standard library.
